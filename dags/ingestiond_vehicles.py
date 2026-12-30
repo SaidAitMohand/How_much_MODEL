@@ -134,7 +134,10 @@ def extraire_vers_bronze():
     finally:
         engine.dispose()
 
-
+""" 
+@task
+def nettoyer_bronze():
+ """  
 
 with DAG(
     dag_id="ingestion_vehicles",
