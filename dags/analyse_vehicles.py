@@ -1,5 +1,6 @@
 """Ce script est fait pour la verification du fichier parquet dans le dossier bronze 
-et pour l'analyse des données contenues dans ce fichier pour choisir le bon processus de nettoyage."""
+et pour l'analyse des données contenues dans ce fichier pour choisir le bon processus de nettoyage.
+il se trouve dans le sous dossier dags car il est destiné à être exécuté dans un environnement Airflow."""
 
 from io import BytesIO
 from pathlib import Path
@@ -29,6 +30,10 @@ print(df.isnull().sum())
 print("\nLes doublons :", 
       df.duplicated().sum()
 )
+
+print("Nombre de kilométrages négatifs :") 
+nb_negatifs = (df["odometer"] < 0).sum()
+print(nb_negatifs)
 
 print("\nStatistiques descriptives pour les colonnes 'price' :")
 print(df["price"].describe())
